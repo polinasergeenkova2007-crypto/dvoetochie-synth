@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ДВОЕТОЧИЕ — веб-синтезатор</title>
+<link rel="stylesheet" href="style.css?v=spiral-large">
+<script defer src="audio.js"></script>
+<script defer src="tempo-spiral.js?v=coral"></script>
+<script defer src="instrument.js?v=pitch-header"></script>
+</head>
+<body>
+<main class="instrument">
+<section class="score panel" aria-labelledby="score-title">
+  <header class="masthead">
+    <h1>Двое<span>:</span>точие</h1>
+    <div class="header-controls">
+      <div class="scenes" role="group" aria-label="Сцены"><div id="scenes" class="scene-list"></div></div>
+      <div class="transport" aria-label="Управление воспроизведением">
+        <span class="position" id="position" role="timer" aria-label="Такт и шаг">00 / 00</span>
+        <button type="button" id="play" class="play" aria-pressed="false" aria-label="Запуск" title="Запуск">▶</button>
+      </div>
+    </div>
+  </header>
+  <h2 class="visually-hidden" id="score-title">Партитура</h2>
+  <p id="scene-status" role="status" class="visually-hidden">Смена сцены во время игры — с нового такта.</p>
+  <div id="voices" class="voices"></div>
+</section>
+<div class="mix">
+  <section class="master-panel panel" aria-labelledby="master-title">
+    <h2 class="visually-hidden" id="master-title">Транспорт</h2>
+    <label class="tempo">
+      <span class="control-caption">Темп</span><output id="tempo-value" for="tempo">112</output>
+      <span class="tempo-spiral">
+        <canvas id="tempo-spiral" aria-hidden="true"></canvas>
+        <input id="tempo" type="range" min="60" max="180" value="112" step="1" aria-label="Темп в ударах в минуту">
+      </span>
+    </label>
+    <label class="master"><span class="control-caption">Громкость</span><output id="master-value">72</output><input id="master" type="range" aria-label="Громкость" title="Громкость" min="0" max="100" value="72"></label>
+  </section>
+  <section class="effects panel" aria-labelledby="effects-title">
+    <h2 class="visually-hidden" id="effects-title">Форма звука</h2>
+    <div id="effects" class="effect-groups"></div>
+  </section>
+</div>
+<footer class="visually-hidden"><strong>Управление</strong><span>Нажатие выбирает высоту ноты, повторное нажатие на той же высоте убирает её, <kbd>Shift</kbd> + нажатие меняет ноту</span><span><kbd>Пробел</kbd> запуск / стоп</span><span><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> сцены</span><span><kbd>Q</kbd> <kbd>W</kbd> заглушить голос</span></footer>
+</main>
+</body>
+</html>

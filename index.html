@@ -8,12 +8,32 @@
 <script defer src="audio.js"></script>
 <script defer src="tempo-spiral.js?v=coral"></script>
 <script defer src="instrument.js?v=pitch-header"></script>
+<style>
+h1 .title-colon {
+  position: relative;
+  display: inline-block;
+  width: .27em;
+  height: .71em;
+  color: transparent;
+}
+h1 .title-colon::before, h1 .title-colon::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  width: .105em;
+  height: .105em;
+  background: #554b7a;
+  transform: translateX(-50%) rotate(45deg);
+}
+h1 .title-colon::before { top: .035em; }
+h1 .title-colon::after { bottom: .01em; }
+</style>
 </head>
 <body>
 <main class="instrument">
 <section class="score panel" aria-labelledby="score-title">
   <header class="masthead">
-    <h1>Двое<span>:</span>точие</h1>
+    <h1>Двое<span class="title-colon">:</span>точие</h1>
     <div class="header-controls">
       <div class="scenes" role="group" aria-label="Сцены"><div id="scenes" class="scene-list"></div></div>
       <div class="transport" aria-label="Управление воспроизведением">
